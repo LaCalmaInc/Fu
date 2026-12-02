@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# FU Movement
+
+Landing informativa para FU Movement, construida con Astro. Presenta el movimiento, la edición FU V — Renacer y enlaces al contenido oficial de YouTube e Instagram.
+
+## Desarrollo
+
+Requisitos: Node.js `>=22.23.4` y pnpm.
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+La aplicación queda disponible en `http://localhost:4321`. Para generar la versión de producción:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm build
+pnpm preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Estructura
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/pages/index.astro`: contenido y estructura de la landing.
+- `src/styles/global.css`: reset, tokens y componentes responsive.
+- `public/fu-monster.svg`: marca gráfica usada como isotipo.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Sistema visual
 
-## 🧞 Commands
+El sitio usa una capa permanente de FU basada en carbón, blanco y verde, con una capa editorial que puede cambiar con cada edición. Los tokens están organizados en tres niveles en `global.css`:
 
-All commands are run from the root of the project, from a terminal:
+1. **Primitivos:** escalas `--fu-green-*` y `--fu-ink-*`, además de estados.
+2. **Semánticos:** roles como `--color-primary`, `--color-surface` y `--color-text`.
+3. **De componente:** tokens de botones y tarjetas (`--button-*`, `--card-*`).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+El tema oscuro es el predeterminado. Los roles semánticos se pueden cambiar con `data-theme="light"` en el elemento raíz. La hoja también define foco visible, movimiento reducido y puntos de quiebre responsive.
 
-## 👀 Want to learn more?
+## Contenido audiovisual
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Las miniaturas se sirven desde YouTube y enlazan a los videos oficiales. Para actualizar la selección, editar el arreglo `videos` en `src/pages/index.astro`. Si se incorpora reproducción embebida, cargar el iframe solo tras la interacción del visitante para evitar solicitudes innecesarias al abrir la página.
